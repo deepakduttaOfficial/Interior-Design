@@ -11,14 +11,19 @@
 
 :root {
   --defaultPadding: 2rem 3rem;
+  --mobile-padding: 1rem 1.5rem;
+  --tablet-padding: 1.5rem 2rem;
 }
 
 body {
   background: url(../images/bg.jpeg) no-repeat;
   background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: #ffffff;
   max-width: 1600px;
   margin: auto;
+  min-height: 100vh;
 }
 
 li {
@@ -65,10 +70,15 @@ nav {
   align-items: center;
   padding: 5px 20px;
   border-radius: 5px;
-  font-size: 18px;
+  font-size: clamp(14px, 1.2vw, 18px);
   font-family: "Poppins", sans-serif;
   font-weight: 400;
   cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.list-item-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .contact {
@@ -122,6 +132,13 @@ hr {
   color: #ffffff;
   background-color: transparent;
   text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #ffffff;
+  color: #000000;
+  transform: translateY(-2px);
 }
 
 .intro {
@@ -167,7 +184,7 @@ hr {
 
 .pendulum {
   position: relative;
-  left: 180px;
+  left: 70%;
   display: inline-block;
 }
 
@@ -194,7 +211,7 @@ hr {
   flex-direction: row;
   position: relative;
   bottom: 32px;
-  left: 45rem;
+  margin-left: auto;
 }
 
 .pendulum-1 {
